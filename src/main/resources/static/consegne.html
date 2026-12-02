@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+    <meta name="theme-color" content="#1A5EA9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Civico7">
+    <title>Consegne</title>
+    <style>html.auth-loading body{visibility:hidden}</style>
+    <script src="/auth-guard.js"></script>
+    <link rel="stylesheet" href="/gestionale.css">
+    <link rel="stylesheet" href="/consegne.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/nav.css">
+</head>
+<body>
+<main class="dashboard">
+    <header class="dashboard-header">
+        <div><h1>Consegne</h1></div>
+        <nav>
+            <a href="/" data-admin-only hidden>Home</a>
+            <a href="/ordini.html" data-admin-only hidden>Nuova comanda</a>
+            <a href="/gestionale.html" data-admin-only hidden>Tutti gli ordini</a>
+            <a href="/ritiri.html" data-admin-only hidden>Ritiri</a>
+            <a href="/banco.html" data-admin-only hidden>Banco</a>
+            <a href="/tavoli.html" data-admin-only hidden>Tavoli</a>
+            <button id="aggiorna" type="button">Aggiorna</button>
+        </nav>
+    </header>
+    <section class="filtri" aria-label="Filtri consegne">
+        <label for="filtro"><span class="filtri__etichetta">Cerca indirizzo, telefono o numero</span><input id="filtro" type="search" aria-label="Cerca indirizzo, telefono o numero" placeholder="Via, telefono o n. ordine..."></label>
+        <div class="filtro-data">
+            <input id="data" class="filtro-data__input" type="date" aria-label="Data consegne">
+            <span id="apri-data" class="filtro-data__button" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3v4M17 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 14h2m3 0h2m3 0h1M7 18h2m3 0h2" stroke="currentColor" stroke-width="2"/></svg>
+                <span data-date-label>Oggi</span>
+            </span>
+        </div>
+    </section>
+    <p id="riepilogo-stati-consegna" class="consegne-riepilogo" aria-live="polite">0 da consegnare · 0 in consegna · 0 consegnate</p>
+    <div class="consegne-stato-riga">
+        <section class="metriche" aria-label="Riepilogo consegne">
+            <span class="metriche__conteggio" aria-label="Consegne visualizzate"><strong id="numero-consegne">0</strong><span id="etichetta-consegne">consegne</span></span>
+            <span class="metriche__totale" aria-label="Totale consegne"><span aria-hidden="true">· </span><strong id="totale-consegne">0,00 €</strong></span>
+            <span class="metriche__aggiornamento"><span aria-hidden="true">· agg. </span><strong id="ultimo-aggiornamento" aria-label="Ultimo aggiornamento">--:--</strong></span>
+        </section>
+        <button id="apri-riepilogo-consegne" class="consegne-riepilogo-apri" type="button" title="Riepilogo delle consegne fatte" disabled>Riepilogo (0)</button>
+    </div>
+    <p id="stato" role="status" aria-live="polite"></p>
+    <section id="lista-consegne" class="lista-consegne" aria-live="polite"></section>
+    <dialog id="riepilogo-consegne-dialog" class="consegne-riepilogo-dialog" aria-labelledby="riepilogo-consegne-titolo"></dialog>
+    <dialog id="pagamento-consegna-dialog" class="pagamento-consegna-dialog" aria-labelledby="pagamento-consegna-titolo" aria-describedby="pagamento-consegna-dettaglio">
+        <h2 id="pagamento-consegna-titolo">Come ha pagato?</h2>
+        <p id="pagamento-consegna-dettaglio" class="pagamento-consegna-dialog__dettaglio"></p>
+        <div class="pagamento-consegna-dialog__scelte">
+            <button type="button" data-pagamento-consegna="non_pagato">Contanti</button>
+            <button type="button" data-pagamento-consegna="pos">POS</button>
+        </div>
+        <button type="button" class="pagamento-consegna-dialog__annulla" data-pagamento-consegna="annulla">Annulla</button>
+    </dialog>
+</main>
+<script src="/maps-ui.js"></script>
+<script src="/pagamento-ui.js"></script>
+<script src="/html-utils.js"></script>
+<script src="/order-card.js"></script>
+<script src="/consegne-ui.js"></script>
+<script src="/consegne.js"></script>
+<script src="/theme.js"></script>
+<script src="/nav.js"></script>
+</body>
+</html>

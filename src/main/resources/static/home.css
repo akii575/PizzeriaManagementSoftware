@@ -1,0 +1,177 @@
+* { box-sizing: border-box; }
+
+body { margin: 0; min-height: 100vh; }
+
+.home {
+    width: min(1800px, 100%);
+    margin: 0 auto;
+    padding: 48px 24px 32px;
+}
+
+.home-actions { margin: 20px 0 24px; }
+
+.home-new-order {
+    display: flex;
+    width: 100%;
+    min-height: 64px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: var(--theme-radius);
+    background: var(--theme-green);
+    box-shadow: var(--theme-shadow);
+    color: #fff;
+    text-decoration: none;
+}
+
+.home-new-order span { font-size: 32px; font-weight: 400; line-height: 1; }
+.home-new-order strong { font-size: 20px; font-weight: 600; }
+
+.home-new-order:active { transform: scale(.99); }
+
+.serata-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.serata-tile {
+    display: flex;
+    min-width: 0;
+    min-height: 118px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 20px;
+    border: 1px solid var(--theme-line);
+    border-radius: var(--theme-radius);
+    background: var(--theme-surface);
+    box-shadow: var(--theme-shadow);
+    color: var(--theme-green-dark);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: transform var(--theme-fast), box-shadow var(--theme-fast);
+}
+
+#riepilogo-incasso { grid-column: 1 / -1; }
+.serata-tile:active { transform: scale(.98); }
+.serata-value { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.serata-label { color: var(--theme-muted); font-size: 13px; font-weight: 500; line-height: 1.25; text-align: center; }
+
+.forno-card {
+    display: block;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--theme-line);
+    border-radius: var(--theme-radius);
+    background: var(--theme-surface);
+    box-shadow: var(--theme-shadow);
+    color: var(--theme-green-dark);
+    text-decoration: none;
+}
+.forno-card.is-quasi { border-color: #d78a00; }
+.forno-card.is-pieno { border-color: #c62828; }
+.forno-card__titolo { display: block; margin-bottom: 8px; font-size: 18px; font-weight: 700; }
+.forno-card__righe { display: grid; gap: 5px; }
+.forno-card__riga {
+    display: grid;
+    grid-template-columns: 52px 54px minmax(40px, 1fr) 54px;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+.forno-card__riga strong { font-variant-numeric: tabular-nums; }
+.forno-card__barra { width: 100%; height: 8px; accent-color: #198754; }
+.forno-card__barra.is-quasi { accent-color: #d78a00; }
+.forno-card__barra.is-pieno { accent-color: #c62828; }
+.forno-card__polli { color: var(--theme-muted); text-align: right; white-space: nowrap; }
+.forno-card__azione { display: block; margin-top: 8px; color: var(--theme-muted); font-size: 12px; }
+
+.bibite-card {
+    display: grid;
+    gap: 5px;
+    margin-top: 12px;
+    padding: 14px 16px;
+    border: 1px solid #d78a00;
+    border-radius: var(--theme-radius);
+    background: #fffaf0;
+    color: #573900;
+    text-decoration: none;
+}
+.bibite-card__titolo { font-size: 17px; }
+.bibite-card__elenco { overflow-wrap: anywhere; }
+
+.printer-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid var(--theme-line);
+    border-radius: var(--theme-radius);
+    background: var(--theme-surface);
+    box-shadow: var(--theme-shadow);
+}
+
+.printer-content { min-width: 0; }
+.printer-panel h2 { margin: 0 0 10px; color: var(--theme-green-dark); }
+.printer-status { margin: 0 0 8px; font-weight: 600; }
+.printer-status::before {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: var(--theme-muted);
+    content: "";
+}
+.printer-status.is-active::before { background: #198754; }
+.printer-status.is-inactive::before { background: #c62828; }
+.printer-queue, .printer-agent-status { margin: 0 0 8px; }
+.printer-warning {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fff3cd;
+    color: #704b00;
+    font-weight: 600;
+}
+.printer-list { margin: 8px 0 0; padding-left: 20px; }
+.printer-panel button {
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: var(--theme-control-radius);
+    background: var(--theme-green);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.printer-panel button:disabled { opacity: .65; cursor: wait; }
+
+@media (min-width: 1024px) {
+    .serata-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+    .home { padding: 0 16px 24px; }
+    .home .app-page-header { margin: 0 -16px 16px; }
+    .home-actions { margin: 8px 0 12px; }
+    .home-new-order { min-height: 52px; }
+    .serata-grid { gap: 8px; }
+    .serata-tile { min-height: 78px; padding: 8px 10px; }
+    .serata-value { font-size: 2rem; }
+    .serata-label { font-size: 12px; }
+    #riepilogo-incasso { min-height: 68px; }
+    .forno-card { margin-top: 10px; padding: 10px 12px; }
+    .forno-card__riga { grid-template-columns: 48px 50px minmax(40px, 1fr) 50px; gap: 6px; font-size: 12px; }
+    .printer-panel { align-items: stretch; flex-direction: column; gap: 8px; margin-top: 10px; padding: 10px 12px; }
+    .printer-panel h2 { margin: 0 0 4px; font-size: 18px; }
+    .printer-status, .printer-queue, .printer-agent-status { margin-bottom: 4px; font-size: 13px; line-height: 1.3; }
+    .printer-warning { margin-top: 4px; padding: 6px 8px; font-size: 12px; line-height: 1.3; }
+    .printer-list { margin-top: 4px; font-size: 12px; }
+    .printer-panel button { width: 100%; min-height: 40px; padding: 7px 12px; font-size: 14px; }
+}

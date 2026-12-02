@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+        <meta name="theme-color" content="#1A5EA9" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="Civico7" />
+        <title>Nuova comanda | CIVICO7</title>
+        <style>
+            html.auth-loading body {
+                visibility: hidden;
+            }
+        </style>
+        <script src="/auth-guard.js"></script>
+        <link rel="stylesheet" href="/ordini-base.css" />
+        <link rel="stylesheet" href="/ordini-intestazione.css" />
+        <link rel="stylesheet" href="/ordini-prodotti.css" />
+        <link rel="stylesheet" href="/ordini-extra.css" />
+        <link rel="stylesheet" href="/ordini-riepilogo.css" />
+        <link rel="stylesheet" href="/ordini-responsive.css" />
+        <link rel="stylesheet" href="/theme.css" />
+        <link rel="stylesheet" href="/nav.css" />
+    </head>
+    <body class="orders-composer-page">
+        <main class="container">
+            <header>
+                <h1>Nuova comanda</h1>
+                <nav class="navigazione">
+                    <a href="/">Home</a><a href="/gestionale.html">Tutti gli ordini</a
+                    ><a href="/consegne.html">Consegne</a><a href="/ritiri.html">Ritiri</a
+                    ><a href="/banco.html">Banco</a><a href="/tavoli.html">Tavoli</a>
+                </nav>
+            </header>
+            <div class="composer-layout">
+                <div class="composer-main">
+                    <button id="intestazione-compatta" class="intestazione-compatta" type="button" aria-label="Modifica dati ordine" hidden>
+                        <span id="intestazione-compatta-testo"></span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                            <path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4 4 16.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="m14.8 5.7 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <div id="bozza-ripristinata" class="bozza-ripristinata" role="status" hidden>
+                        <span id="bozza-ripristinata-testo"></span>
+                        <button id="bozza-ripristinata-scarta" type="button">Scarta</button>
+                    </div>
+                    <section class="tavolo-input">
+                <label class="visually-hidden" for="tipo-ordine">Tipo ordine</label>
+                <select id="tipo-ordine" class="visually-hidden">
+                    <option value="tavolo" selected>Tavolo</option>
+                    <option value="banco">Banco</option>
+                    <option value="ritiro">Ritiro</option>
+                    <option value="consegna">Consegna</option>
+                </select>
+                <div id="selettore-tipo-ordine" class="selettore-tipo-ordine" role="radiogroup" aria-label="Tipo ordine">
+                    <button class="opzione-tipo-ordine selezionato" type="button" role="radio" aria-checked="true" tabindex="0" data-tipo-ordine="tavolo">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                            <path d="M4 10h16M6 10v9m12-9v9M3 19h18M7 6h10v4H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Tavolo</span>
+                    </button>
+                    <button class="opzione-tipo-ordine" type="button" role="radio" aria-checked="false" tabindex="-1" data-tipo-ordine="banco">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                            <path d="M3 10h18v10H3zM2 10l2-6h16l2 6M7 14h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Banco</span>
+                    </button>
+                    <button class="opzione-tipo-ordine" type="button" role="radio" aria-checked="false" tabindex="-1" data-tipo-ordine="ritiro">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                            <path d="M5 8h14l1 12H4L5 8Zm3 0a4 4 0 0 1 8 0M9 12v4m6-4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Ritiro</span>
+                    </button>
+                    <button class="opzione-tipo-ordine" type="button" role="radio" aria-checked="false" tabindex="-1" data-tipo-ordine="consegna">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                            <path d="M3 7h11v11H3zM14 11h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Consegna</span>
+                    </button>
+                </div>
+                <div id="campo-tavolo">
+                    <label class="visually-hidden" for="tavolo">Tavolo</label>
+                    <select id="tavolo" class="visually-hidden" required>
+                        <option value="" selected disabled>Scegli un tavolo</option>
+                    </select>
+                    <section id="sezione-tavoli" class="sezione-selettore" aria-labelledby="titolo-selezione-tavolo">
+                        <h2 id="titolo-selezione-tavolo">Tavolo</h2>
+                        <div id="tavoli-griglia" class="tavoli-griglia" role="group" aria-label="Scegli il tavolo"></div>
+                        <p id="stato-tavoli-occupati" class="stato-tavoli-occupati" role="status" hidden></p>
+                        <div id="tavolo-personalizzato" class="tavolo-personalizzato" hidden>
+                            <label for="numero-tavolo-personalizzato">Numero tavolo</label>
+                            <input
+                                id="numero-tavolo-personalizzato"
+                                type="number"
+                                inputmode="numeric"
+                                pattern="[0-9]*"
+                                min="1"
+                                max="99"
+                                step="1"
+                            />
+                        </div>
+                    </section>
+                    <section id="sezione-persone" class="sezione-selettore" aria-labelledby="titolo-selezione-persone">
+                        <h2 id="titolo-selezione-persone">Persone</h2>
+                        <div id="persone-selettore" class="persone-selettore" role="group" aria-label="Scegli il numero di persone"></div>
+                        <div id="persone-personalizzate" class="persone-personalizzate visually-hidden">
+                            <label for="numero-persone">Numero di persone (9–30)</label>
+                            <input id="numero-persone" class="visually-hidden" type="number" min="9" max="30" step="1" required />
+                        </div>
+                    </section>
+                </div>
+                <div id="campo-ritiro" hidden>
+                    <label for="cliente-ritiro">Nome cliente</label>
+                    <input id="cliente-ritiro" type="text" autocomplete="name" maxlength="120" />
+                    <label for="telefono-ritiro">Numero di telefono</label>
+                    <input
+                        id="telefono-ritiro"
+                        type="tel"
+                        autocomplete="tel"
+                        maxlength="30"
+                        pattern="\+?[0-9\s\(\)\.\-]{6,30}"
+                        title="Inserisci un numero valido."
+                    />
+                    <div id="cliente-abituale-ritiro" class="cliente-abituale" aria-live="polite" hidden></div>
+                </div>
+                <div id="campo-banco" hidden>
+                    <label for="cognome-banco">Cognome cliente</label>
+                    <input
+                        id="cognome-banco"
+                        type="text"
+                        autocomplete="family-name"
+                        maxlength="80"
+                        placeholder="Cognome"
+                    />
+                </div>
+                <div id="campi-consegna" class="campi-consegna" hidden>
+                    <div class="consegna-intestazione">
+                        <strong>Dati consegna</strong><span>Indirizzo completo e numero di telefono</span>
+                    </div>
+                    <div class="campo-consegna campo-indirizzo">
+                        <label for="indirizzo-consegna">Indirizzo di consegna</label>
+                        <input
+                            id="indirizzo-consegna"
+                            type="text"
+                            autocomplete="street-address"
+                            maxlength="300"
+                            placeholder="Via, numero civico, città"
+                        />
+                        <div
+                            id="clienti-indirizzo-risultati"
+                            class="clienti-indirizzo-risultati"
+                            role="region"
+                            aria-label="Clienti salvati"
+                            hidden
+                        >
+                            <div class="clienti-indirizzo-intestazione">Clienti salvati</div>
+                            <div
+                                id="clienti-indirizzo-lista"
+                                class="clienti-indirizzo-lista"
+                                role="listbox"
+                                aria-label="Clienti con questo indirizzo"
+                            ></div>
+                        </div>
+                    </div>
+                    <div class="campo-consegna campo-telefono">
+                        <label for="telefono-consegna">Numero di telefono</label>
+                        <input
+                            id="telefono-consegna"
+                            type="tel"
+                            autocomplete="tel"
+                            maxlength="30"
+                            pattern="\+?[0-9\s\(\)\.\-]{6,30}"
+                            title="Inserisci un numero valido."
+                            placeholder="Es. 333 1234567"
+                        />
+                        <div id="cliente-abituale-consegna" class="cliente-abituale" aria-live="polite" hidden></div>
+                    </div>
+                </div>
+                <div id="campo-orario" hidden>
+                    <label for="orario">Orario richiesto</label>
+                    <input id="orario" type="time" required />
+                    <div id="orario-rapido" class="orario-rapido" role="group" aria-label="Orario rapido">
+                        <button type="button" data-orario-tra="15">+15 min</button>
+                        <button type="button" data-orario-tra="30">+30 min</button>
+                        <button type="button" data-orario-tra="45">+45 min</button>
+                        <button type="button" data-orario-tra="60">+1 ora</button>
+                    </div>
+                </div>
+                <div id="campo-pagamento-ritiro" hidden>
+                    <label for="pagamento-ritiro">Pagamento ritiro</label>
+                    <select id="pagamento-ritiro">
+                        <option value="">Da verificare</option>
+                        <option value="non_pagato" selected>Non pagato</option>
+                        <option value="pagato">Pagato</option>
+                    </select>
+                </div>
+                <div id="campo-pagamento-consegna" class="riga-pagamento-consegna" hidden>
+                    <div class="campo-pagamento-consegna">
+                        <label for="pagamento-consegna">Pagamento consegna</label>
+                        <select id="pagamento-consegna">
+                            <option value="">Da verificare</option>
+                            <option value="non_pagato" selected>Non pagato</option>
+                            <option value="pagato">Pagato</option>
+                            <option value="pos">POS</option>
+                        </select>
+                    </div>
+                    <button id="btn-costo-consegna" class="btn-costo-consegna" type="button" aria-pressed="false">
+                        Aggiungi costo consegna (+2,00 €)
+                    </button>
+                </div>
+                <section class="note-input">
+                    <div class="note-input__toolbar">
+                        <button id="note-toggle" class="note-toggle" type="button" aria-expanded="false" aria-controls="note-editor">+ Nota</button>
+                        <button id="forno-apri" class="forno-apri" type="button" aria-haspopup="dialog" aria-controls="forno-dialog">
+                            <span>Forno</span><span id="forno-indicatore" class="forno-indicatore" data-stato="ok" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                    <div id="note-editor" class="note-editor visually-hidden">
+                        <div id="note-rapide" class="note-rapide" role="group" aria-label="Note rapide ordine">
+                            <button class="note-chip" type="button" data-note-rapida="Da dividere" aria-pressed="false">Da dividere</button>
+                            <button class="note-chip" type="button" data-note-rapida="Urgente" aria-pressed="false">Urgente</button>
+                            <button class="note-chip" type="button" data-note-rapida="Citofonare" data-note-rapida-consegna aria-pressed="false" hidden>Citofonare</button>
+                            <button class="note-chip" type="button" data-note-rapida="Chiamare all'arrivo" data-note-rapida-consegna aria-pressed="false" hidden>Chiamare all'arrivo</button>
+                        </div>
+                        <label for="note">Note</label>
+                        <textarea id="note" placeholder="Aggiungi una nota..."></textarea>
+                    </div>
+                </section>
+                    </section>
+                    <nav class="tab-container" aria-label="Categorie">
+                <button
+                    id="btn-ricerca"
+                    class="tab tab-ricerca"
+                    type="button"
+                    aria-label="Cerca prodotto"
+                    title="Cerca prodotto"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    aria-controls="ricerca-modale"
+                >
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                        <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5" />
+                        <line
+                            x1="15.5"
+                            y1="15.5"
+                            x2="21"
+                            y2="21"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                </button>
+                <button
+                    id="btn-ingredienti"
+                    class="tab tab-ingredienti"
+                    type="button"
+                    aria-label="Nascondi ingredienti"
+                    aria-pressed="true"
+                    title="Ingredienti visibili"
+                >
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8" />
+                        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    </svg>
+                </button>
+                <button class="tab active" data-tab="pizze">Pizze</button>
+                <button class="tab" data-tab="ripieni">Ripieni</button>
+                <button class="tab" data-tab="panuozzi">Panuozzi</button>
+                <button class="tab" data-tab="fritti">Fritti</button>
+                <button class="tab" data-tab="pizze fritte">Fritte</button>
+                <button class="tab" data-tab="pollo scuppettiato">Pollo</button>
+                <button class="tab" data-tab="taglieri">Taglieri</button>
+                <button class="tab" data-tab="primi">Primi</button>
+                <button class="tab" data-tab="secondi">Secondi</button>
+                <button class="tab" data-tab="bibite">Bibite</button>
+                <button class="tab" data-tab="vini">Vini</button>
+                <button class="tab" data-tab="dolci">Dolci</button>
+                    </nav>
+                    <div class="prodotti-wrapper">
+                        <p id="menu-convenzione-avviso-prodotti" class="menu-convenzione-avviso-prodotti" role="status" aria-live="polite" hidden></p>
+                        <section id="prodotti" class="griglia-prodotti" aria-live="polite"></section>
+                        <div id="prodotti-indicatore" class="prodotti-indicatore" aria-live="polite" hidden></div>
+                    </div>
+                    <section class="extra-section" id="extra-section">
+                        <button id="extra-intestazione" class="extra-intestazione" type="button" aria-expanded="false" aria-controls="extra-dettagli">
+                            <span id="extra-prodotto" class="extra-intestazione-prodotto">Seleziona un prodotto</span>
+                            <span id="extra-senza-conteggio" class="extra-intestazione-conteggio">Senza (0)</span>
+                            <span id="extra-conteggio" class="extra-intestazione-conteggio">Extra (0)</span>
+                            <span id="note-riga-conteggio" class="extra-intestazione-conteggio">Note (0)</span>
+                            <span id="extra-freccia" aria-hidden="true">▾</span>
+                        </button>
+                        <div id="extra-dettagli" class="extra-dettagli" hidden>
+                            <div class="extra-dettagli__toolbar">
+                                <span id="extra-dettagli-prodotto" class="extra-dettagli-prodotto"></span>
+                                <input id="extra-ricerca" class="extra-ricerca" type="search" placeholder="Cerca extra…" aria-label="Cerca extra" />
+                                <button id="extra-fatto" class="extra-fatto" type="button">Fatto</button>
+                            </div>
+                            <div id="senza-ingredienti" class="senza-ingredienti" hidden>
+                                <strong>Senza:</strong>
+                                <div id="senza-ingredienti-lista" class="senza-ingredienti-lista" role="group" aria-label="Ingredienti da togliere"></div>
+                            </div>
+                            <div id="note-riga" class="note-riga" hidden>
+                                <strong>Note:</strong>
+                                <div id="note-riga-lista" class="note-riga-lista" role="group" aria-label="Note per la pizza"></div>
+                            </div>
+                            <p id="extra-ricerca-vuota" class="extra-ricerca-vuota" role="status" hidden>Nessun extra trovato</p>
+                            <div id="extra-lista-contenitore" class="extra-lista-contenitore">
+                                <div id="extra-lista" class="griglia-extra" aria-label="Extra disponibili"></div>
+                            </div>
+                            <div id="extra-paginazione" class="extra-paginazione" hidden>
+                                <button id="extra-pagina-precedente" type="button" aria-label="Pagina extra precedente" disabled>‹</button>
+                                <span id="extra-pagina-indicatore" aria-live="polite" aria-atomic="true">1/1</span>
+                                <button id="extra-pagina-successiva" type="button" aria-label="Pagina extra successiva" disabled>›</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <aside class="composer-summary">
+                    <div class="riepilogo-card">
+                        <section class="riepilogo">
+                            <h2>Riepilogo ordine</h2>
+                            <div id="riepilogo-items"><p>Nessun prodotto selezionato</p></div>
+                        </section>
+                        <div class="riepilogo-totale-riga">
+                            <p id="riepilogo-conteggio" class="riepilogo-conteggio" aria-live="polite">0 prodotti</p>
+                            <p id="riepilogo-totale" class="riepilogo-totale">Totale: 0,00 €</p>
+                        </div>
+                        <button class="btn-annulla" id="btn-annulla" type="button">Annulla</button>
+                    </div>
+                    <p id="messaggio" role="status"></p>
+                    <button class="btn-riprova-modifica" id="riprova-modifica" type="button" hidden>Riprova</button>
+                    <div class="barra-conto">
+                        <span class="barra-conto-maniglia" aria-hidden="true"></span>
+                        <div
+                            class="barra-conto-dettagli"
+                            role="button"
+                            tabindex="0"
+                            aria-expanded="false"
+                            aria-controls="riepilogo-sheet"
+                        >
+                            <p id="barra-totale" class="riepilogo-totale">Totale: 0,00 €</p>
+                            <p id="barra-conteggio" class="riepilogo-conteggio" aria-live="polite">0 prodotti</p>
+                        </div>
+                        <button class="btn-invia" id="btn-invia" type="button" disabled>Aggiungi prodotti</button>
+                    </div>
+                </aside>
+            </div>
+        </main>
+        <dialog id="forno-dialog" class="forno-dialog" aria-labelledby="forno-titolo">
+            <header class="forno-dialog__header">
+                <h2 id="forno-titolo"></h2>
+                <button id="forno-chiudi" class="forno-dialog__close" type="button" aria-label="Chiudi">×</button>
+            </header>
+            <div class="forno-dialog__contenuto">
+                <p id="forno-messaggio" class="forno-dialog__messaggio" role="status" aria-live="polite"></p>
+                <div id="forno-fasce" class="forno-fasce"></div>
+            </div>
+        </dialog>
+        <p id="forno-avviso" class="forno-avviso" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        <div class="riepilogo-sheet-backdrop" id="riepilogo-sheet-backdrop" hidden>
+            <section
+                class="riepilogo-sheet"
+                id="riepilogo-sheet"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="riepilogo-sheet-titolo"
+            >
+                <header class="riepilogo-sheet-header">
+                    <span class="riepilogo-sheet-maniglia" aria-hidden="true"></span>
+                    <h2 id="riepilogo-sheet-titolo">Riepilogo ordine</h2>
+                    <button id="riepilogo-sheet-chiudi" type="button" aria-label="Chiudi riepilogo">Chiudi</button>
+                </header>
+                <div id="riepilogo-sheet-items" class="riepilogo-sheet-items">
+                    <p>Nessun prodotto selezionato</p>
+                </div>
+                <footer class="riepilogo-sheet-footer">
+                    <div class="riepilogo-totale-riga">
+                        <p id="riepilogo-sheet-conteggio" class="riepilogo-conteggio" aria-live="polite">0 prodotti</p>
+                        <p id="riepilogo-sheet-totale" class="riepilogo-totale">Totale: 0,00 €</p>
+                    </div>
+                    <button class="btn-invia" id="riepilogo-sheet-invia" type="button" disabled>Aggiungi prodotti</button>
+                </footer>
+            </section>
+        </div>
+        <div
+            id="menu-convenzione-modale"
+            class="menu-convenzione-modale"
+            hidden
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="menu-convenzione-titolo"
+            aria-describedby="menu-convenzione-passo-label"
+        >
+            <section class="menu-convenzione-finestra">
+                <header class="menu-convenzione-intestazione">
+                    <h2 id="menu-convenzione-titolo">Menu convenzione · 6 €</h2>
+                    <p id="menu-convenzione-passo-label" aria-live="polite"></p>
+                </header>
+                <p id="menu-convenzione-disponibilita" class="menu-convenzione-disponibilita" role="status" hidden></p>
+                <section id="menu-convenzione-pizza-step" class="menu-convenzione-step" aria-labelledby="menu-convenzione-titolo">
+                    <h3>Scegli la pizza</h3>
+                    <div id="menu-convenzione-pizze" class="menu-convenzione-prodotti"></div>
+                </section>
+                <section id="menu-convenzione-bibita-step" class="menu-convenzione-step" aria-labelledby="menu-convenzione-titolo" hidden>
+                    <h3>Scegli la bibita</h3>
+                    <div id="menu-convenzione-bibite" class="menu-convenzione-prodotti"></div>
+                </section>
+                <p id="menu-convenzione-riepilogo" class="menu-convenzione-riepilogo" aria-live="polite" hidden>
+                    <span id="menu-convenzione-riepilogo-testo"></span>
+                    <small id="menu-convenzione-riepilogo-prezzo-pieno"></small>
+                </p>
+                <footer class="menu-convenzione-azioni">
+                    <button id="menu-convenzione-indietro" class="btn-annulla" type="button" hidden>Indietro</button>
+                    <button id="menu-convenzione-aggiungi" class="btn-invia" type="button" disabled>Aggiungi menu</button>
+                    <button id="menu-convenzione-annulla" class="btn-annulla" type="button">Annulla</button>
+                </footer>
+            </section>
+        </div>
+        <div
+            id="conferma-modale"
+            class="conferma-modale"
+            hidden
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="conferma-titolo"
+        >
+            <div class="conferma-contenuto">
+                <h2 id="conferma-titolo">Conferma ordine</h2>
+                <div id="conferma-riepilogo" class="conferma-riepilogo">
+                    <div id="conferma-intestazione" class="conferma-intestazione"></div>
+                    <div id="conferma-righe" class="conferma-righe"></div>
+                </div>
+                <div id="conferma-sconti" class="conferma-sconti"></div>
+                <p id="conferma-totale" class="conferma-totale"></p>
+                <div class="conferma-azioni">
+                    <button id="conferma-invio" type="button" class="btn-invia">Conferma</button
+                    ><button id="annulla-invio" type="button" class="btn-annulla">Modifica</button>
+                </div>
+            </div>
+        </div>
+        <div
+            id="annulla-modifica-modale"
+            class="conferma-modale"
+            hidden
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="annulla-modifica-titolo"
+        >
+            <div class="conferma-contenuto annulla-modifica-contenuto">
+                <h2 id="annulla-modifica-titolo">Scartare le modifiche?</h2>
+                <p>Le modifiche non salvate andranno perse.</p>
+                <div class="conferma-azioni">
+                    <button id="annulla-modifica-continua" type="button" class="btn-annulla">Continua modifica</button>
+                    <button id="annulla-modifica-esci" type="button" class="btn-invia">Esci senza salvare</button>
+                </div>
+            </div>
+        </div>
+        <div
+            id="ricerca-modale"
+            class="ricerca-modale"
+            hidden
+            role="dialog"
+            aria-modal="true"
+            aria-label="Cerca prodotto"
+        >
+            <div class="ricerca-contenuto">
+                <div class="ricerca-barra">
+                    <input
+                        id="ricerca-input"
+                        type="search"
+                        placeholder="Cerca un prodotto..."
+                        aria-label="Cerca un prodotto in tutte le categorie"
+                        aria-controls="ricerca-risultati"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        enterkeyhint="search"
+                    />
+                    <button id="ricerca-chiudi" class="ricerca-chiudi" type="button" aria-label="Chiudi ricerca">
+                        &times;
+                    </button>
+                </div>
+                <div class="ricerca-corpo">
+                    <div class="prodotti-wrapper ricerca-risultati-wrapper">
+                        <div id="ricerca-risultati" class="ricerca-risultati griglia-prodotti"></div>
+                        <div id="ricerca-pagine" class="prodotti-indicatore" aria-live="polite" hidden></div>
+                    </div>
+                    <section class="ricerca-tastierino" aria-label="Moltiplicatore prodotti">
+                        <output id="ricerca-moltiplicatore" class="ricerca-moltiplicatore" aria-live="polite">—</output>
+                        <div id="ricerca-tasti" class="ricerca-tasti">
+                            <button type="button" data-moltiplicatore="1">1</button>
+                            <button type="button" data-moltiplicatore="2">2</button>
+                            <button type="button" data-moltiplicatore="3">3</button>
+                            <button type="button" data-moltiplicatore="4">4</button>
+                            <button type="button" data-moltiplicatore="5">5</button>
+                            <button type="button" data-moltiplicatore="6">6</button>
+                            <button type="button" data-moltiplicatore="7">7</button>
+                            <button type="button" data-moltiplicatore="8">8</button>
+                            <button type="button" data-moltiplicatore="9">9</button>
+                            <button type="button" data-moltiplicatore="C" aria-label="Azzera moltiplicatore">C</button>
+                            <button type="button" data-moltiplicatore="0">0</button>
+                            <button type="button" data-moltiplicatore="×" aria-label="Conferma moltiplicatore">×</button>
+                        </div>
+                    </section>
+                </div>
+                <p id="ricerca-messaggio" class="ricerca-messaggio" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+        <script src="/html-utils.js"></script>
+        <script src="/order-discounts.js"></script>
+        <script src="/bozza-comanda.js"></script>
+        <script src="/prodotti-ui.js"></script>
+        <script src="/ordini-stato.js"></script>
+        <script src="/ordini-clienti.js"></script>
+        <script src="/ordini-tavoli-forno.js"></script>
+        <script src="/ordini-intestazione.js"></script>
+        <script src="/ordini-convenzione.js"></script>
+        <script src="/ordini-extra.js"></script>
+        <script src="/ordini-prodotti.js"></script>
+        <script src="/ordini-riepilogo.js"></script>
+        <script src="/ordini-bozza-pagina.js"></script>
+        <script src="/ordini.js"></script>
+        <script src="/theme.js"></script>
+        <script src="/nav.js"></script>
+    </body>
+</html>

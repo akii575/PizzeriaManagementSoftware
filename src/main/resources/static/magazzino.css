@@ -1,0 +1,619 @@
+.magazzino {
+    width: min(100% - 32px, 1320px);
+    margin: 0 auto;
+    padding: 20px 0 48px;
+}
+
+.magazzino-header {
+    margin-bottom: 20px;
+}
+
+.magazzino-header h1 {
+    margin: 0;
+}
+
+.magazzino-sezione {
+    margin: 0 0 26px;
+}
+
+.magazzino-sezione__titolo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.magazzino-sezione__titolo h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.magazzino-griglia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 14px;
+}
+
+.magazzino-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #d5d9de;
+    border-left: 7px solid #76808a;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 12px #17212b0d;
+}
+
+.magazzino-card[data-stato="esaurita"] {
+    border-left-color: #c62828;
+    background: #fff5f4;
+}
+
+.magazzino-card[data-stato="bassa"] {
+    border-left-color: #e58b00;
+    background: #fffaf0;
+}
+
+.magazzino-card[data-stato="ok"] {
+    border-left-color: #87929d;
+}
+
+.magazzino-card[data-stato="non tracciata"] {
+    border-left-color: #aab0b6;
+    background: #f1f3f5;
+}
+
+.magazzino-card__riga {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.magazzino-card__nome {
+    overflow-wrap: anywhere;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.magazzino-card__stato {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #e6e9ec;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.magazzino-card[data-stato="esaurita"] .magazzino-card__stato {
+    color: #a71919;
+    background: #ffe0dd;
+}
+
+.magazzino-card[data-stato="bassa"] .magazzino-card__stato {
+    color: #835000;
+    background: #ffebc4;
+}
+
+.magazzino-card__quantita {
+    margin: 14px 0 16px;
+    font-size: clamp(1.35rem, 5vw, 1.85rem);
+    font-weight: 750;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.magazzino-card__azioni {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 48px;
+    gap: 7px;
+}
+
+.magazzino-card__azioni button,
+.magazzino-secondario,
+.magazzino-conferma,
+.magazzino-chiudi,
+.magazzino-stepper button {
+    min-height: 46px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.magazzino-card__azioni button {
+    padding: 7px 5px;
+    color: #173a56;
+    background: #e8f1f8;
+    font-size: .86rem;
+}
+
+.magazzino-card__azioni button:disabled {
+    cursor: not-allowed;
+    opacity: .48;
+}
+
+.magazzino-card__azioni .magazzino-impostazioni {
+    color: #36414b;
+    background: #e9ecef;
+    font-size: 1.25rem;
+}
+
+.magazzino-secondario {
+    padding: 0 15px;
+    color: #173a56;
+    background: #e8f1f8;
+}
+
+.magazzino-filtro {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.magazzino-filtro select,
+.magazzino-dialog input,
+.magazzino-dialog select {
+    min-height: 46px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #b9c1c8;
+    border-radius: 9px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.magazzino-filtro select {
+    width: auto;
+    max-width: 55vw;
+}
+
+.magazzino-tabella-contenitore {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #d8dde2;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.magazzino-tabella {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.magazzino-tabella th,
+.magazzino-tabella td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #e8ebee;
+    white-space: nowrap;
+}
+
+.magazzino-tabella th {
+    background: #f4f6f8;
+    font-size: .85rem;
+}
+
+.magazzino-tabella tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.magazzino-vuoto {
+    padding: 14px;
+    color: #5c6670;
+}
+
+.magazzino-messaggio,
+.magazzino-errore {
+    min-height: 1.4em;
+    color: #a71919;
+}
+
+.magazzino-dialog {
+    width: min(100% - 28px, 500px);
+    max-width: 500px;
+    max-height: 88vh;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 18px 70px #0005;
+}
+
+.magazzino-dialog::backdrop {
+    background: #11192399;
+}
+
+.magazzino-dialog form {
+    display: flex;
+    max-height: 88vh;
+    flex-direction: column;
+}
+
+.magazzino-dialog__header,
+.magazzino-dialog__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #e5e8eb;
+}
+
+.magazzino-dialog__header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.magazzino-chiudi {
+    width: 46px;
+    padding: 0;
+    color: #333;
+    background: #edf0f2;
+    font-size: 1.7rem;
+}
+
+.magazzino-dialog__body {
+    height: min(440px, calc(88vh - 145px));
+    min-height: 160px;
+    overflow-y: auto;
+    padding: 14px 18px;
+}
+
+.magazzino-dialog__prodotto {
+    margin: 0 0 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.magazzino-dialog fieldset {
+    display: grid;
+    gap: 11px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.magazzino-dialog fieldset[hidden] {
+    display: none;
+}
+
+.magazzino-dialog fieldset legend {
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.magazzino-dialog fieldset > label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.magazzino-checkbox {
+    display: flex !important;
+    align-items: center;
+    min-height: 46px;
+}
+
+.magazzino-checkbox input {
+    width: 22px;
+    min-height: 22px;
+}
+
+.magazzino-stepper {
+    display: grid;
+    grid-template-columns: 48px minmax(60px, 1fr) 48px;
+    gap: 8px;
+}
+
+.magazzino-stepper button {
+    color: #173a56;
+    background: #e8f1f8;
+    font-size: 1.25rem;
+}
+
+.magazzino-stepper input {
+    text-align: center;
+}
+
+.magazzino-totale {
+    margin: 4px 0 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.magazzino-avviso {
+    padding: 12px;
+    border-radius: 10px;
+    color: #744700;
+    background: #fff0cf;
+}
+
+.magazzino-dialog__footer {
+    justify-content: flex-end;
+    border-top: 1px solid #e5e8eb;
+    border-bottom: 0;
+}
+
+.magazzino-conferma {
+    min-width: 140px;
+    padding: 0 18px;
+    color: #fff;
+    background: #1a5ea9;
+}
+
+.magazzino-conferma:disabled {
+    opacity: .6;
+}
+
+@media (max-width: 600px) {
+    .magazzino {
+        width: min(100% - 24px, 1320px);
+        padding-top: 14px;
+    }
+
+    .magazzino-sezione__titolo {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .magazzino-griglia {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .magazzino-card {
+        padding: 15px;
+    }
+
+    .magazzino-card__azioni {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) 46px;
+    }
+
+    .magazzino-card__azioni button {
+        font-size: .78rem;
+    }
+
+    .magazzino-tabella {
+        min-width: 680px;
+    }
+
+    .magazzino-filtro {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .magazzino-filtro select {
+        flex: 1;
+    }
+}
+
+/* ===== Ritocchi telefono e tablet ===== */
+body.app-shell main.magazzino {
+    box-sizing: border-box;
+}
+
+.magazzino-card[data-stato="non tracciata"] {
+    padding-block: 12px;
+    box-shadow: none;
+}
+
+.magazzino-card[data-stato="non tracciata"] .magazzino-card__riga {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.magazzino-card[data-stato="non tracciata"] .magazzino-card__nome {
+    flex: 1 1 140px;
+    font-size: 1rem;
+    color: #46505a;
+}
+
+.magazzino-attiva {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid #c9d6e2;
+    border-radius: 10px;
+    color: #173a56;
+    background: #fff;
+    font: inherit;
+    font-size: .86rem;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.magazzino-tabella tbody tr[data-tipo="vendita"] td:nth-child(4) { color: #a71919; font-weight: 700; }
+.magazzino-tabella tbody tr[data-tipo="carico"] td:nth-child(4),
+.magazzino-tabella tbody tr[data-tipo="storno"] td:nth-child(4) { color: #1b7a3a; font-weight: 700; }
+
+.magazzino-dialog fieldset legend {
+    color: #5b6670;
+    font-size: .85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.magazzino-dialog input,
+.magazzino-dialog select {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Tablet: piu' colonne e margini ordinati */
+@media (min-width: 768px) {
+    body.app-shell main.magazzino {
+        padding: 18px 20px 40px;
+    }
+
+    .magazzino-griglia {
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        align-items: start;
+        gap: 12px;
+    }
+
+    .magazzino-header {
+        margin-bottom: 8px;
+    }
+
+    .magazzino-card {
+        padding: 16px;
+    }
+
+    .magazzino-card__quantita {
+        margin: 10px 0 14px;
+        font-size: 1.55rem;
+    }
+}
+
+/* Telefono */
+@media (max-width: 767px) {
+    /* Nessuno spazio sopra la barra blu: il contenuto parte subito sotto, come nelle altre pagine. */
+    body.app-shell main.magazzino {
+        width: 100%;
+        margin: 0;
+        padding: 0 12px calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .magazzino-header {
+        margin-bottom: 6px;
+    }
+
+    .magazzino-sezione__titolo {
+        align-items: center;
+        flex-wrap: nowrap;
+        margin-bottom: 6px;
+    }
+
+    .magazzino-sezione__titolo h2 {
+        font-size: 1.05rem;
+    }
+
+    .magazzino-secondario {
+        min-height: 44px;
+        padding: 0 12px;
+        font-size: .9rem;
+    }
+
+    .magazzino-card {
+        padding: 13px 14px;
+        border-radius: 14px;
+    }
+
+    .magazzino-card__quantita {
+        margin: 6px 0 12px;
+        font-size: 1.45rem;
+    }
+
+    .magazzino-card__azioni {
+        gap: 6px;
+    }
+
+    .magazzino-card__azioni button {
+        min-height: 44px;
+        font-size: .84rem;
+    }
+
+    #magazzino-movimenti-titolo + .magazzino-filtro,
+    .magazzino-sezione__titolo:has(.magazzino-filtro) {
+        flex-wrap: wrap;
+    }
+
+    /* Movimenti come elenco a schede invece della tabella larga */
+    .magazzino-tabella-contenitore {
+        overflow: visible;
+        border: 0;
+        background: transparent;
+    }
+
+    .magazzino-tabella {
+        min-width: 0;
+    }
+
+    .magazzino-tabella thead {
+        display: none;
+    }
+
+    .magazzino-tabella,
+    .magazzino-tabella tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .magazzino-tabella tbody tr {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 2px 10px;
+        margin-bottom: 8px;
+        padding: 10px 12px;
+        border: 1px solid #dde2e6;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .magazzino-tabella tbody td {
+        padding: 0;
+        border: 0;
+        font-size: .9rem;
+    }
+
+    .magazzino-tabella tbody td:nth-child(1) { grid-column: 1; grid-row: 1; color: #5b6670; }
+    .magazzino-tabella tbody td:nth-child(2) { grid-column: 2; grid-row: 1; font-weight: 700; overflow-wrap: anywhere; }
+    .magazzino-tabella tbody td:nth-child(4) { grid-column: 3; grid-row: 1; text-align: right; font-size: 1rem; }
+    .magazzino-tabella tbody td:nth-child(3) { grid-column: 2; grid-row: 2; color: #46505a; }
+    .magazzino-tabella tbody td:nth-child(5) { grid-column: 3; grid-row: 2; text-align: right; color: #46505a; }
+    .magazzino-tabella tbody td:nth-child(5)::before { content: "resta "; }
+    .magazzino-tabella tbody td:nth-child(6) { grid-column: 1; grid-row: 2; color: #5b6670; }
+    .magazzino-tabella tbody td:nth-child(7) { grid-column: 1 / -1; grid-row: 3; color: #7a848d; font-size: .8rem; overflow-wrap: anywhere; }
+}
+
+.magazzino-messaggio:empty {
+    display: none;
+}
+
+.magazzino-griglia {
+    align-items: start;
+}
+
+.magazzino-card__azioni button {
+    white-space: nowrap;
+}
+
+/* Scorta abbondante (almeno il doppio della soglia): card verde */
+.magazzino-card[data-scorta="abbondante"] {
+    border-left-color: #2e8b57;
+    background: #f1faf4;
+}
+
+.magazzino-card[data-scorta="abbondante"] .magazzino-card__stato {
+    color: #1b6b3e;
+    background: #d6f0df;
+}
+
+/* Telefono: niente riga "Giacenze / Aggiorna" (la pagina si aggiorna da sola ogni 30 secondi):
+   le card partono subito sotto la barra blu. Il titolo resta per i lettori di schermo. */
+@media (max-width: 767px) {
+    .magazzino-sezione:first-of-type .magazzino-sezione__titolo {
+        margin: 0;
+    }
+
+    .magazzino-sezione:first-of-type .magazzino-sezione__titolo h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    #magazzino-aggiorna {
+        display: none;
+    }
+}

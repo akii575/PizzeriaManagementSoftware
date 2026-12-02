@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Magazzino bibite</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+    <meta name="theme-color" content="#1A5EA9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Civico7">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/nav.css">
+    <link rel="stylesheet" href="/magazzino.css">
+    <script src="/auth-guard.js"></script>
+</head>
+<body>
+<main class="magazzino">
+    <header class="magazzino-header">
+        <h1>Magazzino bibite</h1>
+    </header>
+    <p id="magazzino-messaggio" class="magazzino-messaggio" role="status" aria-live="polite"></p>
+    <section class="magazzino-sezione" aria-labelledby="magazzino-prodotti-titolo">
+        <div class="magazzino-sezione__titolo">
+            <h2 id="magazzino-prodotti-titolo">Giacenze</h2>
+            <button id="magazzino-aggiorna" type="button" class="magazzino-secondario">Aggiorna</button>
+        </div>
+        <div id="magazzino-bibite" class="magazzino-griglia" aria-live="polite"></div>
+    </section>
+</main>
+<dialog id="magazzino-dialog" class="magazzino-dialog" aria-labelledby="magazzino-dialog-titolo">
+    <form id="magazzino-form">
+        <header class="magazzino-dialog__header">
+            <h2 id="magazzino-dialog-titolo"></h2>
+            <button id="magazzino-dialog-chiudi" type="button" class="magazzino-chiudi" aria-label="Chiudi">×</button>
+        </header>
+        <div class="magazzino-dialog__body">
+            <p id="magazzino-dialog-prodotto" class="magazzino-dialog__prodotto"></p>
+            <fieldset id="magazzino-carico-campi" hidden>
+                <legend>Quantita' in arrivo</legend>
+                <label id="magazzino-casse-riga"><span id="magazzino-casse-etichetta">Casse</span>
+                    <span class="magazzino-stepper"><button type="button" data-step="casse" data-delta="-1" aria-label="Meno una cassa">−</button><input id="magazzino-casse" type="number" min="0" max="5000" step="1" value="0"><button type="button" data-step="casse" data-delta="1" aria-label="Piu' una cassa">+</button></span>
+                </label>
+                <label>Pezzi sciolti
+                    <span class="magazzino-stepper"><button type="button" data-step="pezzi" data-delta="-1" aria-label="Meno un pezzo">−</button><input id="magazzino-pezzi-carico" type="number" min="0" max="5000" step="1" value="0"><button type="button" data-step="pezzi" data-delta="1" aria-label="Piu' un pezzo">+</button></span>
+                </label>
+                <p id="magazzino-casse-mancanti" class="magazzino-avviso" hidden>Per caricare a casse, imposta prima quante bibite ci sono in una cassa con l'ingranaggio della bibita.</p>
+                <p id="magazzino-totale-carico" class="magazzino-totale">Totale: 0 pezzi</p>
+            </fieldset>
+            <fieldset id="magazzino-scarico-campi" hidden>
+                <legend>Scarico</legend>
+                <label for="magazzino-pezzi-scarico">Pezzi da scaricare</label>
+                <input id="magazzino-pezzi-scarico" type="number" min="1" step="1" value="1">
+                <label for="magazzino-motivo">Motivo</label>
+                <select id="magazzino-motivo">
+                    <option value="rottura">Rottura</option>
+                    <option value="consumo interno">Consumo interno</option>
+                    <option value="scaduto">Scaduto</option>
+                    <option value="altro">Altro</option>
+                </select>
+            </fieldset>
+            <fieldset id="magazzino-correzione-campi" hidden>
+                <legend>Conteggio fisico</legend>
+                <label for="magazzino-giacenza">Quante ne hai contate?</label>
+                <input id="magazzino-giacenza" type="number" min="0" step="1" value="0">
+            </fieldset>
+            <fieldset id="magazzino-impostazioni-campi" hidden>
+                <legend>Impostazioni conteggio</legend>
+                <label class="magazzino-checkbox"><input id="magazzino-attivo" type="checkbox"> Attiva il conteggio</label>
+                <label for="magazzino-pezzi-cassa">Bibite per cassa</label>
+                <input id="magazzino-pezzi-cassa" type="number" min="1" max="100" step="1" placeholder="es. 24" required>
+                <label for="magazzino-soglia">Soglia minima</label>
+                <input id="magazzino-soglia" type="number" min="0" step="1" value="6">
+                <p id="magazzino-prima-attivazione" class="magazzino-avviso" hidden>Attivando per la prima volta, la giacenza partira' da 0 e la bibita risultera' esaurita. Dopo aver confermato, fai subito un carico prima di accettare ordini.</p>
+            </fieldset>
+            <p id="magazzino-dialog-errore" class="magazzino-errore" role="alert"></p>
+        </div>
+        <footer class="magazzino-dialog__footer">
+            <button type="submit" id="magazzino-dialog-conferma" class="magazzino-conferma">Conferma</button>
+        </footer>
+    </form>
+</dialog>
+<script src="/theme.js"></script>
+<script src="/nav.js"></script>
+<script src="/magazzino.js"></script>
+</body>
+</html>

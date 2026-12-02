@@ -1,0 +1,362 @@
+.lista-consegne { display: grid; gap: 14px; }
+.order-card__field-action:focus-visible, .order-card__field-value a:focus-visible { outline: 3px solid rgba(228, 176, 52, .25); outline-offset: 3px; border-radius: 3px; }
+
+.consegne-stato-riga {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+}
+
+/* Conteggio e totale a sinistra, pulsantino Riepilogo a destra. */
+.consegne-stato-riga > .metriche {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.consegne-riepilogo {
+    margin: 4px 0 2px;
+    color: #4b5563;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Pulsantino a destra della riga con conteggio e totale. */
+.consegne-riepilogo-apri {
+    flex: 0 0 auto;
+    min-height: 44px;
+    margin: 0 0 0 auto;
+    padding: 6px 14px;
+    border: 1px solid var(--theme-green);
+    border-radius: 999px;
+    background: var(--theme-green);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.consegne-riepilogo-apri:disabled { opacity: .55; }
+
+.consegne-riepilogo-dialog {
+    width: min(640px, calc(100% - 32px));
+    max-width: 640px;
+    /* Altezza fissa: con tante consegne scorre solo il contenuto. */
+    height: min(620px, calc(100vh - 32px));
+    height: min(620px, calc(100dvh - 32px));
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--theme-line);
+    border-radius: 18px;
+    background: var(--theme-surface);
+    color: var(--theme-ink);
+    box-shadow: 0 24px 72px rgba(20, 30, 20, .3);
+    font: inherit;
+}
+
+.consegne-riepilogo-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.consegne-riepilogo-dialog::backdrop { background: rgba(26, 31, 27, .58); backdrop-filter: blur(2px); }
+
+.consegne-riepilogo-dialog__header {
+    display: flex;
+    flex: 0 0 auto;
+    min-height: 64px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--theme-line);
+}
+
+.consegne-riepilogo-dialog__header h2 {
+    min-width: 0;
+    margin: 0;
+    color: var(--theme-green);
+    font-size: 18px;
+}
+
+.consegne-riepilogo-dialog__close {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border: 1px solid var(--theme-line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--theme-ink);
+    font-size: 26px;
+    line-height: 1;
+}
+
+.consegne-riepilogo-dialog__contenuto {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 14px;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.consegne-riepilogo-giornata,
+.consegne-riepilogo-fascia {
+    margin-bottom: 14px;
+    padding: 12px;
+    border: 1px solid var(--theme-line);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.consegne-riepilogo-giornata h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.consegne-riepilogo-fascia > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+}
+
+.consegne-riepilogo-fascia > header h3 { margin: 0; font-size: 17px; }
+.consegne-riepilogo-fascia > header span { color: var(--theme-muted); font-size: 13px; }
+.consegne-riepilogo-fascia > header strong { font-size: 16px; }
+.consegne-riepilogo__titolo-pagamenti { margin: 0 0 6px; font-size: 12px; }
+
+.consegne-riepilogo__pagamenti {
+    /* POS, Pagato e Non pagato sempre sulla stessa riga, anche sul telefono;
+       l'eventuale "Da verificare" va nella riga sotto. */
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.consegne-fascia__totale {
+    display: grid;
+    min-width: 0;
+    min-height: 58px;
+    align-content: center;
+    gap: 4px;
+    padding: 8px 10px;
+    border: 1px solid #dfe5ec;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.consegne-fascia__totale > span {
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.consegne-fascia__totale > strong {
+    color: var(--theme-ink);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.consegne-fascia__totale > small { color: #64748b; font-size: 12px; }
+.consegne-fascia__totale--contanti { border-color: #efc078; background: #fff5e5; }
+.consegne-fascia__totale--contanti > span,
+.consegne-fascia__totale--contanti > strong { color: #8a4600; }
+
+.consegne-riepilogo__righe { display: grid; gap: 6px; margin-top: 10px; }
+
+.consegne-riepilogo-riga {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 7px 8px;
+    border: 1px solid #e3e8ee;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--theme-ink);
+    font: inherit;
+    text-align: left;
+}
+
+.consegne-riepilogo-riga:focus-visible,
+.consegne-riepilogo-dialog__close:focus-visible,
+.consegne-riepilogo-apri:focus-visible {
+    outline: 3px solid rgba(228, 176, 52, .5);
+    outline-offset: 2px;
+}
+
+.consegne-riepilogo-riga__ora { color: var(--theme-muted); font-size: 12px; font-weight: 700; }
+.consegne-riepilogo-riga__descrizione { display: grid; min-width: 0; gap: 3px; }
+.consegne-riepilogo-riga__descrizione strong { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.consegne-riepilogo-riga__descrizione small { color: var(--theme-muted); font-size: 12px; }
+.consegne-riepilogo-riga__importo { white-space: nowrap; }
+.consegne-riepilogo-vuoto { margin: 0; padding: 12px; color: var(--theme-muted); }
+
+.order-card--delivery-mode .order-card__compact-row {
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+}
+
+.order-card--delivery-mode .order-card__toggle {
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+    padding: 0;
+}
+
+.order-card--delivery-mode .order-card__compact-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 3px;
+    align-content: center;
+}
+
+.order-card--delivery-mode .order-card__reference--delivery {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.order-card--delivery-mode .order-card__meta { overflow: visible; text-overflow: clip; white-space: normal; }
+.order-card--delivery-mode .order-card__compact-status { gap: 0; }
+
+.order-card__delivery-status {
+    display: inline-flex;
+    min-width: 108px;
+    min-height: 48px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 11px;
+    border: 0;
+    border-radius: 11px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.order-card__delivery-status--da_consegnare { background: #1d4ed8; }
+.order-card__delivery-status--in_consegna { background: #15803d; }
+
+.order-card__delivery-status--consegnata {
+    min-width: 0;
+    flex-direction: column;
+    background: #eaf3de;
+    color: #166534;
+}
+
+.order-card__delivery-status--consegnata > span { font-size: 20px; font-weight: 800; }
+.order-card__delivery-status--consegnata small { font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+
+.order-card__delivery-status:focus-visible,
+.order-card__delivery-undo:focus-visible {
+    outline: 3px solid rgba(228, 176, 52, .5);
+    outline-offset: 2px;
+}
+
+.order-card__delivery-undo {
+    min-height: 36px;
+    margin: 0 12px 8px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.order-card--delivery-mode .order-card__compact-status { min-width: 80px; }
+/* Pulsanti del rider: grandi per l'uso con una mano. */
+.order-card--delivery-mode .order-card__delivery-status { min-width: 96px; min-height: 48px; padding: 6px 10px; border-radius: 12px; font-size: 15px; }
+.order-card--delivery-mode .order-card__delivery-status--consegnata { min-width: 80px; flex-direction: row; gap: 4px; background: transparent; color: #166534; }
+.order-card--delivery-mode .order-card__delivery-status--consegnata > span { font-size: 14px; }
+.order-card--delivery-mode .order-card__delivery-status--consegnata small { font-size: 12px; }
+
+@media (max-width: 680px) {
+    .consegne-riepilogo-dialog { width: calc(100% - 24px); max-width: none; height: min(620px, calc(100dvh - 24px)); border-radius: 16px; }
+    .consegne-riepilogo-dialog__contenuto { padding: 10px; }
+    .consegne-riepilogo-giornata, .consegne-riepilogo-fascia { padding: 9px; }
+    .consegne-riepilogo__pagamenti { gap: 6px; }
+    .consegne-fascia__totale { min-height: 56px; align-content: start; gap: 2px; padding: 7px 6px; }
+    .consegne-fascia__totale > span { font-size: 11px; line-height: 1.25; overflow-wrap: normal; }
+    .consegne-fascia__totale > strong { font-size: 14px; letter-spacing: -.01em; white-space: nowrap; overflow-wrap: normal; }
+    .consegne-fascia__totale > small { font-size: 11px; }
+}
+
+@media (max-width: 420px) {
+    .order-card__delivery-status { min-width: 92px; padding-inline: 8px; font-size: 14px; }
+    .order-card__delivery-status--consegnata { min-width: 0; }
+    .order-card--delivery-mode .order-card__compact-status { min-width: 74px; }
+    .order-card--delivery-mode .order-card__delivery-status { min-width: 74px; font-size: 12px; }
+    .order-card--delivery-mode .order-card__delivery-status--consegnata { min-width: 74px; }
+}
+
+/* Scelta del pagamento quando la consegna e' fatta. */
+.pagamento-consegna-dialog {
+    width: min(420px, calc(100% - 32px));
+    padding: 20px;
+    border: 0;
+    border-radius: var(--theme-radius, 16px);
+    box-shadow: 0 18px 48px rgba(15, 35, 60, .25);
+}
+
+.pagamento-consegna-dialog::backdrop { background: rgba(15, 35, 60, .45); }
+
+.pagamento-consegna-dialog h2 { margin: 0 0 6px; font-size: 20px; }
+
+.pagamento-consegna-dialog__dettaglio { margin: 0 0 16px; color: var(--theme-muted); font-size: 16px; }
+
+.pagamento-consegna-dialog__scelte {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.pagamento-consegna-dialog__scelte button {
+    min-height: 64px;
+    border: 0;
+    border-radius: 14px;
+    background: #1a7f45;
+    color: #fff;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.pagamento-consegna-dialog__scelte button[data-pagamento-consegna="pos"] { background: var(--theme-green, #1a5ea9); }
+
+.pagamento-consegna-dialog__annulla {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    border: 1px solid var(--theme-line);
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    font-weight: 600;
+}
