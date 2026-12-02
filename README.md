@@ -1,83 +1,97 @@
-# Civico7 · Gestionale Pizzeria
+# Civico7 · Pizzeria Management Software
 
-Gestionale web che uso ogni giorno nella mia pizzeria: prende le comande al tavolo, al banco, per il ritiro e per la consegna, le stampa in cucina e in sala sulle stampanti termiche di rete e tiene sotto controllo forno, consegne e magazzino bibite. Funziona da telefono, tablet e PC.
+A web app I use every day to run my pizzeria. It takes orders for dine-in tables, the counter, takeaway and delivery. It prints tickets automatically on the kitchen and front-of-house network printers, and it keeps track of oven load, deliveries and drinks stock. It works on phones, tablets and PCs.
 
-![Il gestionale su PC, tablet e telefono](docs/screenshots/vetrina.png)
+![The app on PC, tablet and phone](docs/screenshots/showcase.png)
 
-> Progetto mostrato a scopo di portfolio. **Tutti i diritti riservati**: vedi [LICENSE](LICENSE).
-> Gli screenshot usano dati di prova; nessun dato reale di clienti.
+> Published as a portfolio project. **All rights reserved**: see [LICENSE](LICENSE).
+> The user interface is in Italian. Screenshots use test data only, with no real customer data.
 
-## Cosa fa
+## Features
 
-- **Comande in pochi tocchi**: tavolo, banco, ritiro o consegna; tavolo e coperti a pulsanti; prodotti a griglia per categoria con ricerca; extra, "senza" e note per riga. Lo stesso extra si applica in un colpo a più pizze uguali.
-- **Stampa automatica in cucina e in sala** su stampanti Epson ESC/POS di rete, tramite un agente Windows che legge una coda Firestore con lease e nuovi tentativi. Quando modifico un ordine, la cucina riceve solo la **variazione** (aggiunto/tolto/cambiato) con il totale aggiornato e la sala solo l'**aggiunta**.
-- **Carico forno per fascia oraria** (18-19 … 22-23): conta pizze, ripieni, panuozzi e polli di tavoli, banco, ritiri e consegne, con avviso quando ci si avvicina al limite. È un promemoria e non blocca mai una comanda.
-- **Consegne**: elenco per orario, stato "da consegnare / in giro / consegnata", riepilogo per il rider con scorrimento interno.
-- **Magazzino bibite**: carico e scarico a pezzi o a casse; ogni vendita scala la giacenza nella stessa transazione dell'ordine, il prodotto va in "esaurito" da solo a zero, con soglie di scorta colorate.
-- **Menu gestito dal pannello**: categorie, prodotti, prezzi ed extra modificabili senza toccare il codice, con versione che invalida le cache.
-- **Storico e incassi** per giornata, sconti e convenzioni (solo amministratore).
-- **Funziona anche con rete instabile**: PWA con service worker, bozza della comanda salvata in locale e banner online/offline.
+- **Orders in a few taps**
+  - Choose dine-in, counter, takeaway or delivery, then pick the table and guests from big buttons.
+  - Products sit in a grid by category, with search.
+  - Each line can have extras, removed ingredients and notes, and one extra can be applied to several identical pizzas at once.
+- **Automatic kitchen and front-of-house printing**
+  - Tickets go to Epson ESC/POS network printers through a Windows agent. The agent reads a Firestore queue with leases and retries.
+  - When an order is edited, the kitchen gets only the **changes** (added, removed or modified items) plus the updated order total. Front of house gets only the **additions**.
+- **Oven load by time slot** (18–19 … 22–23)
+  - Counts pizzas, stuffed pizzas, *panuozzi* and chickens from every kind of order.
+  - Warns when a slot nears its limit. The warning is a reminder only and never blocks an order.
+- **Deliveries**
+  - Delivery list sorted by time, with three states: to deliver, out for delivery, delivered.
+  - A scrollable summary for the rider.
+- **Drinks stock**
+  - Stock in, stock out and corrections, counted by the piece or by the crate.
+  - Every sale decrements stock in the same Firestore transaction as the order.
+  - A drink becomes "sold out" automatically at zero, and colored thresholds show stock levels.
+- **Menu managed from an admin panel**
+  - Categories, products, prices and extras can be edited without touching code.
+  - A version counter invalidates caches.
+- **History and takings** per business day, with discounts and partner orders (admin only).
+- **Resilient on a weak network**: PWA with a service worker, order drafts saved locally, and an online/offline banner.
 
-## Ruoli e sicurezza
+## Roles and security
 
-| Ruolo | Cosa vede |
+| Role | Access |
 | --- | --- |
-| Amministratore | Tutto, compresi storico e incassi |
-| Sala (camerieri) | Comande, tavoli, menu e magazzino; niente storico e niente totali in denaro |
-| Rider | Solo le consegne e il loro totale |
+| Admin | Everything, including history and takings |
+| Floor staff | Orders, tables, menu and stock, without history or money totals |
+| Rider | Deliveries only, with their total |
 
-- Login con Firebase Auth e **cookie di sessione** verificato lato server; ogni pagina protetta è servita solo dopo il controllo del ruolo.
-- Ogni endpoint verifica da solo i permessi (l'SDK Admin bypassa le regole Firestore) e le scritture richiedono la stessa origine.
-- **Content Security Policy** rigida: niente script inline né CDN esterni; nessun `innerHTML` con dati non escapati.
+- **Login**: Firebase Auth with a server-verified **session cookie**. Protected pages are served only after a role check.
+- **Permission checks**: every endpoint enforces its own permissions, because the Admin SDK bypasses Firestore rules. Write requests require a same-origin check.
+- **Content Security Policy**: strict, with no inline scripts and no external CDNs. Untrusted data is never inserted with `innerHTML`.
 
-## Screenshot
+## Screenshots
 
-| | Telefono | Tablet | PC |
+| | Phone | Tablet | PC |
 | --- | --- | --- | --- |
-| Home | <img src="docs/screenshots/telefono-home.png" width="160"> | <img src="docs/screenshots/tablet-home.png" width="260"> | <img src="docs/screenshots/pc-home.png" width="300"> |
-| Nuova comanda | <img src="docs/screenshots/telefono-ordini.png" width="160"> | <img src="docs/screenshots/tablet-ordini.png" width="260"> | <img src="docs/screenshots/pc-ordini.png" width="300"> |
-| Tavoli | <img src="docs/screenshots/telefono-tavoli.png" width="160"> | <img src="docs/screenshots/tablet-tavoli.png" width="260"> | <img src="docs/screenshots/pc-tavoli.png" width="300"> |
-| Consegne | <img src="docs/screenshots/telefono-consegne.png" width="160"> | <img src="docs/screenshots/tablet-consegne.png" width="260"> | <img src="docs/screenshots/pc-consegne.png" width="300"> |
-| Magazzino | <img src="docs/screenshots/telefono-magazzino.png" width="160"> | <img src="docs/screenshots/tablet-magazzino.png" width="260"> | <img src="docs/screenshots/pc-magazzino.png" width="300"> |
-| Tutti gli ordini | <img src="docs/screenshots/telefono-gestionale.png" width="160"> | <img src="docs/screenshots/tablet-gestionale.png" width="260"> | <img src="docs/screenshots/pc-gestionale.png" width="300"> |
+| Home | <img src="docs/screenshots/phone-home.png" width="160"> | <img src="docs/screenshots/tablet-home.png" width="260"> | <img src="docs/screenshots/pc-home.png" width="300"> |
+| New order | <img src="docs/screenshots/phone-new-order.png" width="160"> | <img src="docs/screenshots/tablet-new-order.png" width="260"> | <img src="docs/screenshots/pc-new-order.png" width="300"> |
+| Tables | <img src="docs/screenshots/phone-tables.png" width="160"> | <img src="docs/screenshots/tablet-tables.png" width="260"> | <img src="docs/screenshots/pc-tables.png" width="300"> |
+| Deliveries | <img src="docs/screenshots/phone-deliveries.png" width="160"> | <img src="docs/screenshots/tablet-deliveries.png" width="260"> | <img src="docs/screenshots/pc-deliveries.png" width="300"> |
+| Drinks stock | <img src="docs/screenshots/phone-stock.png" width="160"> | <img src="docs/screenshots/tablet-stock.png" width="260"> | <img src="docs/screenshots/pc-stock.png" width="300"> |
+| All orders | <img src="docs/screenshots/phone-all-orders.png" width="160"> | <img src="docs/screenshots/tablet-all-orders.png" width="260"> | <img src="docs/screenshots/pc-all-orders.png" width="300"> |
 
-## Tecnologie
+## Tech stack
 
-- **Backend**: Node.js 22 su Vercel (una funzione serverless che instrada gli endpoint verso handler condivisi), Firebase Auth e Cloud Firestore con transazioni.
-- **Frontend**: HTML, CSS e JavaScript vanilla, senza framework; PWA con service worker, asset versionati e minificati con esbuild in fase di build.
-- **Stampa**: agente Node.js su Windows che invia comandi ESC/POS via TCP 9100, con supervisore e installazione automatica come servizio.
-- **Qualità**: 548 test automatici con `node:test`, ESLint, controllo sintattico di tutti i file.
-- **Legacy**: la prima versione era in Spring Boot / Java con SQLite; resta nel repository come storia del progetto e per i test di compatibilità del menu.
+- **Backend**: Node.js 22 on Vercel, with a single serverless function routing to shared handlers. Data lives in Firebase Auth and Cloud Firestore, using transactions.
+- **Frontend**: plain HTML, CSS and JavaScript with no framework. It is a PWA with a service worker; assets are versioned and minified with esbuild at build time.
+- **Printing**: a Node.js agent on Windows sends ESC/POS commands over TCP port 9100. A supervisor process restarts it, and a script installs it as a startup task.
+- **Quality**: 548 automated tests with `node:test`, plus ESLint and a syntax check of every file.
+- **Legacy**: the first version was built with Spring Boot, Java and SQLite. It remains in the repository as project history and for menu compatibility tests.
 
-## Architettura
-
-```
-Telefono / Tablet / PC  ──HTTPS──▶  Vercel (api/router.js → lib/handlers/*)
-                                         │
-                                         ▼
-                                  Firebase Auth + Firestore
-                                         ▲
-                                         │ coda stampe (lease)
-PC della pizzeria: agente di stampa ─────┘──TCP 9100──▶ Stampanti Cucina / Sala
-```
-
-## Struttura
+## Architecture
 
 ```
-api/                      funzione Vercel unica
-lib/handlers/             endpoint (ordini, menu, consegne, magazzino, stampa, auth, ...)
-lib/                      logica condivisa: ordini, totali, variazioni, forno, magazzino
-scripts/                  build, agente di stampa, script di amministrazione
-src/main/resources/static interfaccia (HTML/CSS/JS)
-tests-node/               test automatici
-src/main/java             versione legacy Spring Boot
+Phone / Tablet / PC  ──HTTPS──▶  Vercel (api/router.js → lib/handlers/*)
+                                      │
+                                      ▼
+                               Firebase Auth + Firestore
+                                      ▲
+                                      │ print queue (leases)
+Pizzeria PC: print agent ─────────────┘──TCP 9100──▶ Kitchen / Front printers
 ```
 
-## Numeri
+## Project layout
 
-- circa 21.000 righe di interfaccia, 6.000 di backend e script, 16.000 di test
-- 12 pagine, 17 endpoint, 548 test
+```
+api/                       single Vercel function
+lib/handlers/              endpoints (orders, menu, deliveries, stock, printing, auth, ...)
+lib/                       shared logic: orders, totals, order changes, oven load, stock
+scripts/                   build, print agent, admin scripts
+src/main/resources/static  user interface (HTML/CSS/JS)
+tests-node/                automated tests
+src/main/java              legacy Spring Boot version
+```
+
+## Size
+
+- About 21,000 lines of UI code, 6,000 lines of backend and scripts, and 16,000 lines of tests
+- 12 pages, 17 endpoints, 548 tests
 
 ---
 
-© 2026 · Tutti i diritti riservati. Il codice è pubblicato solo per essere consultato.
+© 2026 akii575 · All rights reserved. The source code is published for viewing only.
