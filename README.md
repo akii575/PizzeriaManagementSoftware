@@ -1,5 +1,7 @@
 # Civico7 · Pizzeria Management Software
 
+[![CI](https://github.com/akii575/PizzeriaManagementSoftware/actions/workflows/ci.yml/badge.svg)](https://github.com/akii575/PizzeriaManagementSoftware/actions/workflows/ci.yml)
+
 A web app I use every day to run my pizzeria. It takes orders for dine-in tables, the counter, takeaway and delivery. It prints tickets automatically on the kitchen and front-of-house network printers, and it keeps track of oven load, deliveries and drinks stock. It works on phones, tablets and PCs.
 
 ![The app on PC, tablet and phone](docs/screenshots/showcase.png)
