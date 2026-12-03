@@ -17,3 +17,7 @@ service-account*.json
 .vercel
 .env*
 !.env.example
+
+# Browser demo build output
+demo/site/
+demo/menu-seed.json

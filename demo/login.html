@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <meta name="theme-color" content="#1A5EA9">
+    <title>Demo | CIVICO7</title>
+    <link rel="stylesheet" href="/auth.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+<main class="login-card demo-login">
+    <img class="brand-mark" src="/icons/logo-tondo-192.png" alt="Civico7" width="88" height="88">
+    <h1>CIVICO7</h1>
+    <p class="demo-login-intro">Live demo of the pizzeria management app. Everything runs in your browser on made-up data: nothing is sent anywhere and no real printer is used.</p>
+    <p class="demo-login-pick">Scegli con quale ruolo entrare · Choose a role</p>
+    <div class="demo-roles">
+        <button type="button" data-role="admin" data-next="/"><strong>Titolare</strong><span>Owner · everything, including history and takings</span></button>
+        <button type="button" data-role="staff" data-next="/"><strong>Sala</strong><span>Floor staff · orders, tables, menu and stock</span></button>
+        <button type="button" data-role="delivery" data-next="/consegne.html"><strong>Rider</strong><span>Delivery rider · deliveries only</span></button>
+    </div>
+    <p class="demo-login-note">The interface is in Italian. Data resets every day, or with <em>Ripristina</em> in the demo bar.</p>
+</main>
+<script src="/demo.js"></script>
+<script src="/demo-login.js"></script>
+<script src="/theme.js"></script>
+</body>
+</html>

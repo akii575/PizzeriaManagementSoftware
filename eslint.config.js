@@ -10,7 +10,8 @@ module.exports = [
             "node_modules/**",
             "data/**",
             ".vercel/**",
-            "lib/generated-pages.js"
+            "lib/generated-pages.js",
+            "demo/site/**"
         ]
     },
     js.configs.recommended,
@@ -35,5 +36,13 @@ module.exports = [
             // Gli script classici dichiarano const globali (es. `status`) che coprono window.*
             "no-redeclare": ["error", { builtinGlobals: false }]
         }
+    },
+    {
+        files: ["demo/client.js", "demo/login.js", "demo/shims/**/*.js"],
+        languageOptions: { globals: { ...globals.browser } }
+    },
+    {
+        files: ["demo/sw.js"],
+        languageOptions: { globals: { ...globals.serviceworker } }
     }
 ];

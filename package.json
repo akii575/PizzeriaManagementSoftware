@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "typecheck": "node scripts/check-syntax.js",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "build:demo": "npm run build && node demo/build.js"
   },
   "engines": {
     "node": "22.x"
