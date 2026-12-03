@@ -4,6 +4,8 @@ A web app I use every day to run my pizzeria. It takes orders for dine-in tables
 
 ![The app on PC, tablet and phone](docs/screenshots/showcase.png)
 
+**▶ Live demo: [pizzeria-management-demo.vercel.app](https://pizzeria-management-demo.vercel.app)**: pick a role (owner, floor staff or rider) and try it. It runs entirely in your browser on made-up data, with simulated printing (see [demo/](demo/README.md)).
+
 > Published as a portfolio project. **All rights reserved**: see [LICENSE](LICENSE).
 > The user interface is in Italian. Screenshots use test data only, with no real customer data.
 
@@ -85,6 +87,7 @@ scripts/                   build, print agent, admin scripts
 src/main/resources/static  user interface (HTML/CSS/JS)
 tests-node/                automated tests
 src/main/java              legacy Spring Boot version
+demo/                      browser-only live demo (in-memory Firestore, simulated printer)
 ```
 
 ## Size
