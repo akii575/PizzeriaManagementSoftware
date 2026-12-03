@@ -11,6 +11,12 @@ A web app I use every day to run my pizzeria. It takes orders for dine-in tables
 > Published as a portfolio project. **All rights reserved**: see [LICENSE](LICENSE).
 > The user interface is in Italian. Screenshots use test data only, with no real customer data.
 
+## Demo in 20 seconds
+
+A new table order, sent to the (simulated) kitchen printer, then a delivery marked as out for delivery:
+
+![Walkthrough: new table order, automatic printing and deliveries](docs/demo.gif)
+
 ## Features
 
 - **Orders in a few taps**
