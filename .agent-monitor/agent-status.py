@@ -7,8 +7,12 @@ Il topic NON sta nel repository: arriva dalla variabile d'ambiente AM_TOPIC
 Senza AM_TOPIC lo script non fa nulla. Non blocca mai l'agente: esce sempre con 0.
 
 Uso: python3 .agent-monitor/agent-status.py <claude|copilot> [evento]
+
+Aggiornamento automatico: se il sito del pannello (AM_DASHBOARD) e' raggiungibile, lo script
+scarica da li' la versione piu' recente (hooks/agent-status.py) e la usa al posto di questa.
+Se il sito non e' raggiungibile usa questa copia. Disattivabile con AM_NO_UPDATE=1.
 """
-import json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 AGENT = sys.argv[1] if len(sys.argv) > 1 else "claude"
 EVENT_ARG = sys.argv[2] if len(sys.argv) > 2 else ""
@@ -16,6 +20,7 @@ TOPIC = os.environ.get("AM_TOPIC", "").strip()
 SERVER = os.environ.get("AM_SERVER", "https://ntfy.sh").rstrip("/")
 DASH = os.environ.get("AM_DASHBOARD", "https://agent-monitor-dream.vercel.app/")
 STATE_DIR = os.path.join(os.environ.get("TMPDIR", "/tmp"), "agent-monitor")
+VERSION = 3
 
 
 def short(s, n=90):
@@ -66,6 +71,54 @@ def git(cwd, *args):
         return subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, timeout=5).stdout.strip()
     except Exception:
         return ""
+
+
+def run_latest():
+    """Se sul sito c'e' una versione piu' nuova dello script, esegue quella (cache 30 min)."""
+    if os.environ.get("AM_NO_UPDATE") or os.environ.get("AM_IS_LATEST") or not TOPIC:
+        return
+    os.makedirs(STATE_DIR, exist_ok=True)
+    cache = os.path.join(STATE_DIR, "latest.py")
+    fail = os.path.join(STATE_DIR, "latest.fail")
+    now = time.time()
+    code = None
+    try:
+        if os.path.exists(cache) and now - os.path.getmtime(cache) < 1800:
+            code = open(cache).read()
+        elif not (os.path.exists(fail) and now - os.path.getmtime(fail) < 1800):
+            try:
+                code = urllib.request.urlopen(DASH.rstrip("/") + "/hooks/agent-status.py", timeout=3).read().decode()
+                if "def main(" not in code:
+                    raise ValueError("risposta non valida")
+                open(cache, "w").write(code)
+            except Exception:
+                open(fail, "w").write(str(now))  # sito non raggiungibile: riprova tra 30 min
+                code = None
+        m = re.search(r"^VERSION = (\d+)", code or "", re.M)
+        if not m or int(m.group(1)) <= VERSION:
+            return
+        os.environ["AM_IS_LATEST"] = "1"
+        exec(compile(code, cache, "exec"), {"__name__": "__main__", "__file__": cache})
+    except SystemExit:
+        raise
+    except Exception:
+        return  # qualsiasi problema: si usa questa copia
+    sys.exit(0)
+
+
+def github_link(cwd):
+    """Link GitHub al branch su cui lavora l'agente (o al repo), per il click della notifica."""
+    slug = os.environ.get("GITHUB_REPOSITORY", "")
+    if not slug:
+        m = re.search(r"[:/]([^/:]+)/([^/]+?)(?:\.git)?/?$", git(cwd, "remote", "get-url", "origin"))
+        if m:
+            slug = f"{m.group(1)}/{m.group(2)}"
+    if not slug:
+        return ""
+    br = git(cwd, "rev-parse", "--abbrev-ref", "HEAD")
+    if br and br not in ("HEAD", "main", "master"):
+        return f"https://github.com/{slug}/branches/all?query={urllib.parse.quote(br)}"
+    return f"https://github.com/{slug}"
 
 
 def main():
@@ -213,12 +266,19 @@ def main():
         tags = {"done": ["white_check_mark"], "error": ["x"], "input": ["raised_hand"]}.get(status, ["robot"])
         prio = {"error": 5, "input": 4}.get(status, 3)
         lbl = {"done": "finito", "error": "ERRORE", "input": "ti aspetta"}.get(status, status)
-        send({"topic": TOPIC + "-alert", "title": f"{AGENT} (cloud) - {project} - {lbl}", "message": detail or lbl,
-              "tags": tags, "priority": prio, "click": f"{DASH}#t={TOPIC}"})
+        panel = f"{DASH}#t={TOPIC}"
+        link = github_link(cwd)
+        body = {"topic": TOPIC + "-alert", "title": f"{AGENT} (cloud) - {project} - {lbl}", "message": detail or lbl,
+                "tags": tags, "priority": prio, "click": link or panel,
+                "actions": [{"action": "view", "label": "Pannello", "url": panel}]}
+        if link:
+            body["actions"].append({"action": "view", "label": "GitHub", "url": link})
+        send(body)
 
 
 if __name__ == "__main__":
     try:
+        run_latest()
         main()
     except Exception:
         pass
