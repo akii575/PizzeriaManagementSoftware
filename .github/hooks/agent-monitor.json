@@ -5,49 +5,49 @@
       {
         "type": "command",
         "bash": "python3 .agent-monitor/agent-status.py copilot sessionStart",
-        "timeoutSec": 15
+        "timeoutSec": 30
       }
     ],
     "userPromptSubmitted": [
       {
         "type": "command",
         "bash": "python3 .agent-monitor/agent-status.py copilot userPromptSubmitted",
-        "timeoutSec": 15
+        "timeoutSec": 30
       }
     ],
     "postToolUse": [
       {
         "type": "command",
         "bash": "python3 .agent-monitor/agent-status.py copilot postToolUse",
-        "timeoutSec": 15
+        "timeoutSec": 30
       }
     ],
     "postToolUseFailure": [
       {
         "type": "command",
         "bash": "python3 .agent-monitor/agent-status.py copilot postToolUseFailure",
-        "timeoutSec": 15
+        "timeoutSec": 30
       }
     ],
     "agentStop": [
       {
         "type": "command",
         "bash": "python3 .agent-monitor/agent-status.py copilot agentStop",
-        "timeoutSec": 15
+        "timeoutSec": 30
       }
     ],
     "errorOccurred": [
       {
         "type": "command",
         "bash": "python3 .agent-monitor/agent-status.py copilot errorOccurred",
-        "timeoutSec": 15
+        "timeoutSec": 30
       }
     ],
     "sessionEnd": [
       {
         "type": "command",
         "bash": "python3 .agent-monitor/agent-status.py copilot sessionEnd",
-        "timeoutSec": 15
+        "timeoutSec": 30
       }
     ]
   }

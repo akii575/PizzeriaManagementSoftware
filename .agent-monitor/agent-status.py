@@ -8,7 +8,7 @@ Senza AM_TOPIC lo script non fa nulla. Non blocca mai l'agente: esce sempre con 
 
 Uso: python3 .agent-monitor/agent-status.py <claude|copilot> [evento]
 """
-import json, os, re, subprocess, sys, time, urllib.request
+import json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 AGENT = sys.argv[1] if len(sys.argv) > 1 else "claude"
 EVENT_ARG = sys.argv[2] if len(sys.argv) > 2 else ""
@@ -42,12 +42,23 @@ def dur(ms):
 
 
 def send(body):
-    try:
-        req = urllib.request.Request(SERVER + "/", data=json.dumps(body).encode(), method="POST",
-                                     headers={"Content-Type": "application/json"})
-        urllib.request.urlopen(req, timeout=5).read()
-    except Exception:
-        pass
+    # Le sessioni cloud escono da IP condivisi: ntfy a volte risponde 429 (troppe richieste).
+    # Riprova con attesa crescente invece di perdere l'evento (gli hook sono asincroni).
+    data = json.dumps(body).encode()
+    for wait in (0, 1, 2, 4, 6):
+        if wait:
+            time.sleep(wait)
+        try:
+            req = urllib.request.Request(SERVER + "/", data=data, method="POST",
+                                         headers={"Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=5).read()
+            return True
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504):
+                return False
+        except Exception:
+            pass
+    return False
 
 
 def git(cwd, *args):
