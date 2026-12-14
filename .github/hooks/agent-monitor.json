@@ -15,6 +15,13 @@
         "timeoutSec": 30
       }
     ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "python3 .agent-monitor/agent-status.py copilot preToolUse",
+        "timeoutSec": 30
+      }
+    ],
     "postToolUse": [
       {
         "type": "command",

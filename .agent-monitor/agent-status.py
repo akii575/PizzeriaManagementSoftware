@@ -113,9 +113,25 @@ def main():
     if k == "sessionstart":
         status, detail = "start", "sessione avviata (cloud)"
     elif k in ("userpromptsubmit", "userpromptsubmitted"):
-        status, detail = "working", "> " + short(g(j, "prompt", "userPrompt"), 80)
+        pr = g(j, "prompt", "userPrompt")
+        if isinstance(pr, str) and pr.strip().startswith("{"):
+            try:
+                pr = json.loads(pr)
+            except Exception:
+                pass
+        if isinstance(pr, dict):  # Copilot a volte passa {"userRequest": ..., "assistantResponse": ...}
+            pr = g(pr, "userRequest", "prompt", "text") or ""
+        status, detail = "working", "> " + short(pr, 80)
         st["promptAt"] = now
-    elif k in ("pretooluse", "posttooluse"):
+    elif re.search(r"ask_?user|askuserquestion|request_?user_?input", tool, re.I) and k in ("pretooluse", "posttooluse"):
+        if k == "pretooluse":  # la domanda parte: l'agente aspetta te
+            q = g(tin, "question", "message", "prompt", "text") if isinstance(tin, dict) else None
+            status, detail, alert = "input", "ti chiede: " + (short(q, 100) or "una risposta"), True
+        else:
+            status, detail = "working", "risposta ricevuta, riprende"
+    elif k == "pretooluse":
+        return  # registrato solo per intercettare le domande: gli altri tool li conta postToolUse
+    elif k == "posttooluse":
         status, detail, throttle, n = "working", f"{tool} {target}".strip(), True, 1
     elif k == "posttoolusefailure":
         err = g(j, "error", "errorMessage", "tool_error")
